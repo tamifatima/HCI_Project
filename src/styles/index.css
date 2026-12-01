@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-900: #123f16;
+  --color-brand-800: #1b5e20;
+  --color-brand-600: #2e7d32;
+  --color-brand-500: #4caf50;
+  --color-brand-100: #e8f5e9;
+  --color-brand-50: #f1f8f1;
+  --color-cream: #f5f8ef;
+  --color-ink: #1b2d20;
+  --color-muted: #55615a; /* darkened from #647067 for AA contrast on cream */
+  --color-line: #e1e8df;
+  --color-amber-500: #f9a825;
+  --color-amber-50: #fff8e1;
+  --color-amber-900: #6d4c00;
+  --color-danger: #c62828;
+  --color-danger-50: #fdecea;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-urdu: "Noto Sans Arabic", "Noto Naskh Arabic", "Jameel Noori Nastaleeq", Tahoma, "DejaVu Sans", sans-serif;
+
+  --radius-card: 18px;
+  --shadow-card: 0 1px 2px rgb(27 45 32 / 0.05), 0 4px 14px rgb(27 45 32 / 0.06);
+}
+
+@layer base {
+  html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  html[data-text-size="large"] { font-size: 112.5%; }
+  html[data-text-size="xlarge"] { font-size: 125%; }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html[lang="ur"] body {
+    font-family: var(--font-urdu);
+    line-height: 1.85;
+  }
+  /* Urdu script needs slightly more room to stay legible */
+  html[lang="ur"] .ur-tight { line-height: 1.6; }
+
+  :focus-visible {
+    outline: 3px solid #f9a825;
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+  button, a, input, select, textarea { font: inherit; }
+  img { max-width: 100%; }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+
+@layer components {
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+}
+
+@keyframes fd-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes fd-spin { to { transform: rotate(360deg); } }
+@keyframes fd-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.animate-ring { animation: fd-pulse 1.4s ease-out infinite; }
+.animate-spin-slow { animation: fd-spin 0.9s linear infinite; }
+.animate-in { animation: fd-fade-in 0.25s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
